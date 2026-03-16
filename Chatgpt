@@ -1,0 +1,23 @@
+import openai
+
+client = openai.OpenAI(api_key="YOUR_API_KEY")
+
+response = client.chat.completions.create(
+  model="gpt-4",
+  messages=[{"role": "user", "content": "Hello!"}]
+)
+
+print(response.choices[0].message.content)
+const { chromium } = require('playwright');
+
+(async () => {
+  const browser = await chromium.launch({ headless: false }); // Opens a visible browser
+  const page = await browser.newPage();
+  
+  await page.goto('https://chatgpt.com');
+  
+  // Note: You will likely need to manually log in here 
+  // because of 2FA and bot detection.
+  
+  console.log("Browser is open. Navigate and interact as needed.");
+})();
